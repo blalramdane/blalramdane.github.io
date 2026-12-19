@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilal Ramadan · Backend engineer</title>
+<meta name="description" content="Backend engineer in Cairo. I build the systems small businesses in Egypt run on: point of sale, distribution and accounting, and ordering.">
+<meta property="og:title" content="Bilal Ramadan · Backend engineer">
+<meta property="og:description" content="Point of sale, distribution and accounting, and ordering systems, built and running in Egypt.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f172a'/%3E%3Ctext x='32' y='43' font-family='ui-monospace,monospace' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3EBR%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#14161a; --muted:#5d6470; --line:#e3e4e0;
+    --card:#ffffff; --accent:#1f4fd8; --chip:#f1f2ef; --shadow:0 1px 2px rgba(20,22,26,.05),0 8px 24px -12px rgba(20,22,26,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0e1013; --fg:#e9eaec; --muted:#9aa1ac; --line:#23262b; --card:#14171b; --accent:#8aa9ff; --chip:#1a1d22; --shadow:none; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  header.top{padding:72px 0 8px}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(34px,5.2vw,52px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 0}
+  .lead{font-size:clamp(17px,2.1vw,20px);color:var(--fg);max-width:64ch;margin:18px 0 0}
+  .lead .dim{color:var(--muted)}
+  .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;font-size:15px}
+  .links a{display:inline-flex;align-items:center;gap:6px}
+  .links .sep{color:var(--line)}
+
+  section{padding:56px 0 0}
+  h2{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;font-weight:600}
+  h2::after{content:"";display:block;height:1px;background:var(--line);margin-top:12px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 22px;box-shadow:var(--shadow)}
+  .shot{display:block;width:100%;height:auto;border-bottom:1px solid var(--line);background:#0b0d10}
+  .card-body{padding:22px 24px 24px}
+  .card h3{font-size:21px;line-height:1.25;margin:0;letter-spacing:-.01em}
+  .meta{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .card p{margin:14px 0 0;color:var(--fg)}
+  ul.tight{margin:14px 0 0;padding-left:20px}
+  ul.tight li{margin:6px 0}
+  .card .cta{margin-top:18px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .list{list-style:none;margin:0;padding:0}
+  .list li{padding:16px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+  .list li:first-child{border-top:0;padding-top:0}
+  .list .name{font-weight:600}
+  .list .desc{color:var(--muted);flex:1 1 320px}
+  .list .go{font-size:14px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px}
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} .card-body{padding:18px 18px 20px} header.top{padding:52px 0 0} }
+  .cols p{margin:0 0 14px;color:var(--fg)}
+
+  footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Backend engineer · Cairo, Egypt</div>
+    <h1>Bilal Ramadan</h1>
+    <p class="lead">I build the software small businesses in Egypt run on every day: point of sale for restaurants and cafés, distribution and accounting for wholesalers, and the ordering layer in between. <span class="dim">Founder of NEXORA.</span></p>
+    <div class="links">
+      <a href="https://github.com/blalramdane">GitHub</a><span class="sep">/</span>
+      <a href="https://www.linkedin.com/in/blal-ramadan-320826351">LinkedIn</a><span class="sep">/</span>
+      <a href="https://nexora-company-portfolio.pages.dev/en/">NEXORA</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Software that is running now</h2>
+
+    <article class="card">
+      <img class="shot" src="assets/pos-order.webp" alt="NEXORA POS cashier screen with an open restaurant order" width="1500" height="937" loading="lazy">
+      <div class="card-body">
+        <h3>NEXORA POS</h3>
+        <div class="meta">Laravel API · React + TypeScript PWA · live in 11 venues</div>
+        <p>A point of sale for restaurants and cafés, in daily use in five cafés and six restaurants in Egypt. Cashier, kitchen display, delivery, shifts and treasury in one flow.</p>
+        <ul class="tight">
+          <li>Keeps selling when the internet drops, then drains a queued sync: idempotency keys, optimistic locking and an append-only event log per order.</li>
+          <li>One codebase for five trades: restaurant, café, pharmacy, supermarket, retail, each with its own rules for batches, barcodes or sizes.</li>
+          <li>Separate demo database for training new cashiers without touching live data.</li>
+        </ul>
+        <div class="cta"><a href="https://nexora-pos-demo-production.up.railway.app/demo">Open the live demo</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="shot" src="assets/erp-items.webp" alt="NEXORA Distribution OS item and unit screen" width="1600" height="1000" loading="lazy">
+      <div class="card-body">
+        <h3>NEXORA Distribution OS</h3>
+        <div class="meta">Laravel 13 · PHP 8.3 · Next.js 16 PWA · feature tests and CI</div>
+        <p>Field distribution and accounting for wholesalers, built around one chain: supplier, warehouse, vehicle, trip, customer, sale, collection, return, settlement. The vehicle is a mobile warehouse and a trip is a business object, not a note.</p>
+        <ul class="tight">
+          <li>Ledger-based stock and tenant isolation, with the money paths covered by feature tests: posting, offline sync idempotency, party balances, purchase costing, trip routing.</li>
+          <li>Offline-first field app: Dexie sync queue, Playwright tests for offline sync and installability.</li>
+          <li>Arabic RTL interface from the first screen.</li>
+        </ul>
+        <div class="cta"><a href="https://nexora-erp-demo.pages.dev/">Open the demo</a><a href="https://github.com/blalramdane/nexora-distribution-os">Read the code</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="shot" src="assets/ai-orders.webp" alt="Chat ordering assistant next to the cashier order screen" width="1440" height="1040" loading="lazy">
+      <div class="card-body">
+        <h3>QR menu, ordering and the chat assistant</h3>
+        <div class="meta">Laravel · per-venue QR · live menu directory</div>
+        <p>Guests scan a QR per table, read the venue's real menu and order from the phone. The venue owns the menu from inside the POS, and the hosted site only takes orders.</p>
+        <ul class="tight">
+          <li>The cashier confirms before a kitchen ticket prints, so nothing is cooked for an abandoned cart.</li>
+          <li>The chat assistant answers from the venue's own items and prices, builds the order and writes it into the same orders table the cashier and kitchen read.</li>
+          <li>Behind it, a directory of 2,500+ venues in Damietta with real menus and prices, and an app that orders from the nearest one.</li>
+        </ul>
+        <div class="cta"><a href="https://nexora-qr-production.up.railway.app/eg/damietta">Open the QR directory</a><a href="https://safargi.pages.dev/">Open the ordering app</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Other work</h2>
+    <ul class="list">
+      <li>
+        <span class="name">AI DevOS</span>
+        <span class="desc">A local-first development environment in TypeScript: project memory, agent task state, a tool gateway with safety boundaries, and test results treated as part of completion.</span>
+        <a class="go" href="https://github.com/blalramdane/ai-devos">Code</a>
+      </li>
+      <li>
+        <span class="name">Yaqeen Company</span>
+        <span class="desc">Arabic marketing site for a concrete drilling and cutting contractor. Seven pages, RTL, plain HTML, CSS and JavaScript with no build step.</span>
+        <a class="go" href="https://github.com/blalramdane/Yaqeen-Company">Code</a>
+      </li>
+      <li>
+        <span class="name">Real-estate OS</span>
+        <span class="desc">Listings, owners, clients and follow-ups for an agency, offline-capable and built for phones. In build.</span>
+        <a class="go" href="https://github.com/blalramdane/Signature9group-">Notes</a>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I work with</h2>
+    <div class="chips">
+      <span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span>
+      <span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Node</span>
+      <span class="chip">C#</span><span class="chip">.NET</span><span class="chip">Python</span><span class="chip">Playwright</span>
+      <span class="chip">GitHub Actions</span><span class="chip">Linux</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Background</h2>
+    <div class="cols">
+      <div>
+        <p>BSc in Computer Science, Faculty of Computers and Artificial Intelligence, Damietta University, graduating class of January 2026.</p>
+        <p>Laravel backend training at ITI in 2024, and a short programme in the fundamentals and applications of artificial intelligence at the British University in Egypt.</p>
+      </div>
+      <div>
+        <p>I started NEXORA in 2025 and still write the products myself: the API, the database, the sync layer and the screens.</p>
+        <p>Every change ships with tests and a way back. Anything untested gets said out loud instead of assumed.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Bilal Ramadan · Cairo, Egypt</span>
+    <span>Open to backend, implementation and support roles in Egypt.</span>
+  </footer>
+
+</div>
+</body>
+</html>
