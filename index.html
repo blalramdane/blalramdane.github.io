@@ -178,7 +178,8 @@
   /* ---------- chain ---------- */
   .chain{position:relative; margin-top:clamp(40px,7vh,80px); height:320vh}
   .chain-pin{position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; justify-content:center}
-  .chain-track{display:flex; align-items:stretch; will-change:transform; padding-left:var(--pad)}
+  .chain-pin > .wrap{width:100vw; flex:0 0 auto}
+  .chain-track{display:flex; align-items:stretch; will-change:transform; padding-left:max(var(--pad),calc((100vw - 1220px)/2 + var(--pad))); width:max-content}
   .station{flex:0 0 clamp(290px,42vw,520px); padding:30px clamp(20px,2.6vw,40px) 0 0; position:relative}
   .station .n{color:var(--dim); font-size:11px}
   .station h4{font-size:clamp(25px,3vw,38px); letter-spacing:-.03em; font-weight:500; margin:12px 0 0; color:#565c67;
