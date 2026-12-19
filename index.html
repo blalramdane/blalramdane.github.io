@@ -176,9 +176,9 @@
   }
 
   /* ---------- chain ---------- */
-  .chain{position:relative; margin-top:clamp(40px,7vh,80px)}
+  .chain{position:relative; margin-top:clamp(40px,7vh,80px); height:320vh}
   .chain-pin{position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; justify-content:center}
-  .chain-track{display:flex; align-items:stretch; will-change:transform}
+  .chain-track{display:flex; align-items:stretch; will-change:transform; padding-left:var(--pad)}
   .station{flex:0 0 clamp(290px,42vw,520px); padding:30px clamp(20px,2.6vw,40px) 0 0; position:relative}
   .station .n{color:var(--dim); font-size:11px}
   .station h4{font-size:clamp(25px,3vw,38px); letter-spacing:-.03em; font-weight:500; margin:12px 0 0; color:#565c67;
@@ -195,6 +195,7 @@
   .chain-foot .bar i{position:absolute; inset:0 auto 0 0; background:var(--accent); width:0%}
   .chain-intro{max-width:58ch; color:var(--muted); margin:16px 0 0; font-size:17px}
   @media (max-width:899px){
+    .chain{height:auto}
     .chain-pin{position:static; height:auto; display:block}
     .chain-track{display:block; transform:none !important}
     .station{flex:none; padding:26px 0 26px 24px; border-left:1px solid var(--line)}
