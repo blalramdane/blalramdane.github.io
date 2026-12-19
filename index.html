@@ -85,6 +85,7 @@
     mask-image:radial-gradient(120% 80% at 40% 0%,#000 15%,transparent 70%);
     -webkit-mask-image:radial-gradient(120% 80% at 40% 0%,#000 15%,transparent 70%); opacity:.5}
   .hero .inner{position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(30px,5vw,64px); align-items:center}
+  .hero .inner > *{min-width:0}
   @media (max-width:960px){ .hero .inner{grid-template-columns:1fr} }
   .eyebrow{display:flex; align-items:center; gap:12px; color:var(--muted)}
   .eyebrow .bar{width:44px; height:1px; background:var(--line-2)}
@@ -113,12 +114,13 @@
     animation:drop 2.2s cubic-bezier(.65,0,.35,1) infinite}
   @keyframes drop{0%{transform:translateY(0)}70%,100%{transform:translateY(80px)}}
 
-  .hero-shot{position:relative; perspective:1400px}
-  .hero-shot .frame{border-radius:16px; overflow:hidden; border:1px solid var(--line-2); background:#0b0d10;
+  .hero-shot{position:relative; perspective:1400px; min-width:0; max-width:100%}
+  .hero-shot .frame{max-width:100%; border-radius:16px; overflow:hidden; border:1px solid var(--line-2); background:#0b0d10;
     box-shadow:0 50px 120px -60px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.03) inset;
     transform:rotateY(-8deg) rotateX(3deg) translateZ(0); transform-style:preserve-3d;
     opacity:0; animation:shotIn 1.4s var(--ease) .35s forwards; will-change:transform}
   @keyframes shotIn{from{opacity:0; transform:rotateY(-14deg) rotateX(6deg) translateY(40px)}to{opacity:1}}
+  .hero-shot img{width:100%; height:auto; display:block}
   .hero-shot .tag{position:absolute; left:14px; bottom:14px; z-index:2; display:flex; align-items:center; gap:8px;
     background:rgba(8,9,11,.72); backdrop-filter:blur(8px); border:1px solid var(--line-2); border-radius:999px; padding:7px 13px; color:#dfe2e7}
   .hero-shot .tag b{width:6px; height:6px; border-radius:50%; background:#5fd08a; box-shadow:0 0 10px #5fd08a}
