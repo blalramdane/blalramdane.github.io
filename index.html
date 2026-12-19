@@ -62,7 +62,8 @@
     transform:scaleX(0); transform-origin:0 50%; transition:transform .4s var(--ease)}
   .top nav a:hover{color:var(--fg)}
   .top nav a:hover::after{transform:scaleX(1)}
-  @media (max-width:680px){ .top nav a.hide-s{display:none} }
+  @media (max-width:680px){ .top nav a.hide-s{display:none} .top nav{gap:16px} .top nav a{font-size:13.5px} .brand{font-size:15px} }
+  @media (max-width:430px){ .top nav a[href="#work"]{display:none} }
   .progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:55}
   .progress i{display:block; height:100%; width:100%; transform:scaleX(0); transform-origin:0 50%;
               background:linear-gradient(90deg,var(--accent),#c3cfff)}
