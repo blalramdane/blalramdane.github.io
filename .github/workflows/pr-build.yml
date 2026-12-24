@@ -68,16 +68,28 @@ jobs:
             }
             // A header/footer fragment has no <html> element and is not a page; its links still count.
             if (!/<html[\s>]/i.test(source)) console.log(`fragment, links still checked: ${shown}`);
-            const refs = [...source.matchAll(/(?:href|src)\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]);
+            // Only real attributes count. Text inside <script> blocks and inside inline handlers such
+            // as onerror="this.src='placeholder.jpg'" is JavaScript, not a reference to a file, and
+            // treating it as one makes a healthy page go red.
+            const markup = source
+              .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+              .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, '')
+              .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, '');
+            const refs = [...markup.matchAll(/(?:href|src)\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]);
             for (const ref of refs) {
               if (/^(?:[a-z]+:|\/\/|#)/i.test(ref)) continue; // absolute URLs, anchors, mailto:, tel:, data:
               const clean = ref.split('#')[0].split('?')[0];
               if (!clean) continue;
               links += 1;
-              const target = clean.startsWith('/')
-                ? path.join(root, clean)
-                : path.join(path.dirname(page), clean);
-              if (!fs.existsSync(target)) {
+              // A ref may be percent-encoded (spaces, Arabic file names); try it as written, then decoded.
+              const candidates = [clean];
+              try { candidates.push(decodeURIComponent(clean)); } catch { /* malformed escape: keep the literal */ }
+              const resolved = candidates.some((candidate) =>
+                fs.existsSync(candidate.startsWith('/')
+                  ? path.join(root, candidate)
+                  : path.join(path.dirname(page), candidate)),
+              );
+              if (!resolved) {
                 console.error(`broken link: ${shown} -> ${ref}`);
                 problems += 1;
               }
